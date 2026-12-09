@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AI vs. Doctors: what the studies actually show</title>
+<meta name="description" content="A source-checked scoreboard of studies on AI in medicine: who came out ahead, what was actually measured, and the catch the headlines skip. Re-audited weekly.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI vs. Doctors: what the studies actually show">
+<meta property="og:description" content="Every study on AI in medicine, checked against its source and scored by who came out ahead.">
+<meta property="og:image" content="/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@anthonyhanna_"><meta name="twitter:creator" content="@anthonyhanna_">
+<meta name="twitter:title" content="AI vs. Doctors: what the studies actually show">
+<meta name="twitter:description" content="Every study on AI in medicine, checked against its source and scored by who came out ahead.">
+<meta name="twitter:image" content="/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='8' height='16' fill='%23ff4f00'/%3E%3Crect x='8' width='8' height='16' fill='%231d4ed8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work, shared publicly on X: a sports-desk results graphic
+   IDEA a match scoreboard: AI (orange) vs Doctors (blue), with the league table underneath
+   PICTURE the grid: what was measured (rows, lab to real patients) x who came out ahead (columns), one block per study
+   COLOUR white ground, ink, AI orange #ff4f00, doctors blue #1d4ed8, joint result split between them
+   TYPE Barlow Condensed for headline and scores, Geist for text
+   LAYOUT laptop: headline left, scoreline right, grid full width; phone: headline, scoreline, grid with short column names */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1013);--soft:light-dark(#f3f4f6,#171a1f);--ink:light-dark(#0e1013,#f1f2f4);--mute:light-dark(#5a606a,#9aa1ab);--line:light-dark(#e1e3e7,#2a2e35);--ai:#ff4f00;--doc:light-dark(#1d4ed8,#6b8dff);--grey:light-dark(#b3b8c0,#555b64);--harm:light-dark(#0e1013,#f1f2f4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.cond{font-family:'Barlow Condensed',Geist,sans-serif}
+h1{font:700 clamp(38px,5.6vw,64px)/1 'Barlow Condensed',Geist,sans-serif;letter-spacing:-.01em;margin:0 0 14px;max-width:16ch}
+h1 em{font-style:normal;color:var(--ai)}
+h2{font:700 30px/1.05 'Barlow Condensed',Geist,sans-serif;margin:0 0 6px}
+.lede{color:var(--mute);max-width:62ch;margin:0}
+.top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:32px}
+.score{border:2px solid var(--ink);border-radius:6px;overflow:hidden}
+.score .lbl{background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;padding:6px 14px;display:flex;justify-content:space-between}
+.sl{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:10px 14px 4px}
+.sl div{display:flex;flex-direction:column}
+.sl div:last-child{align-items:flex-end;text-align:right}
+.sl b{font:700 clamp(56px,7vw,84px)/.9 'Barlow Condensed',sans-serif;font-variant-numeric:tabular-nums}
+.sl span{font-size:14px;font-weight:600}
+.sl .dash{font:700 40px 'Barlow Condensed',sans-serif;color:var(--mute);padding:0 10px}
+.score p{margin:0;padding:6px 14px 12px;font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+.score p b{color:var(--ink)}
+.mx{display:grid;grid-template-columns:200px repeat(5,minmax(0,1fr));border-top:2px solid var(--ink)}
+.mx .ch{font-size:13px;font-weight:600;padding:10px 10px 8px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:6px}
+.mx .rh{padding:14px 12px 14px 0;border-bottom:1px solid var(--line)}
+.mx .rh b{display:block;font-size:15px}
+.mx .rh small{color:var(--mute);font-size:13px;line-height:1.35;display:block}
+.cellx{padding:12px 10px 14px;border-bottom:1px solid var(--line);border-left:1px solid var(--line)}
+.cellx.hot{background:color-mix(in srgb,var(--ai) 7%,transparent)}
+.cnt{font:700 30px/1 'Barlow Condensed',sans-serif;background:none;border:0;color:var(--ink);padding:0;cursor:pointer;display:block;margin-bottom:8px;font-variant-numeric:tabular-nums}
+.cnt:disabled{color:var(--line);cursor:default}
+.cnt:not(:disabled):hover{color:var(--ai)}
+.blks{display:flex;flex-wrap:wrap;gap:4px}
+.b{width:14px;height:14px;border-radius:2px;border:0;padding:0;cursor:pointer}
+.b:hover,.b:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.v-ai{background:var(--ai)}.v-doc{background:var(--doc)}.v-both{background:linear-gradient(135deg,var(--ai) 50%,var(--doc) 50%)}.v-tool{background:color-mix(in srgb,var(--ai) 45%,var(--bg))}.v-match{background:transparent;box-shadow:inset 0 0 0 2.5px var(--ai)}.v-none{background:var(--grey)}.v-mixed{background:repeating-linear-gradient(45deg,var(--grey) 0 3px,transparent 3px 6px);box-shadow:inset 0 0 0 1px var(--grey)}.v-harm{background:repeating-linear-gradient(135deg,var(--harm) 0 2px,transparent 2px 5px);box-shadow:inset 0 0 0 1.5px var(--harm)}.v-pending{background:transparent;box-shadow:inset 0 0 0 1.5px var(--mute)}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-top:12px}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.key i{width:12px;height:12px;border-radius:2px;display:inline-block}
+.take{margin:18px 0 0;font-size:16px;max-width:76ch}
+.take b{color:var(--ai)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
+.chip{font:inherit;font-size:14px;padding:7px 14px;min-height:40px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.watch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;margin-top:14px;border-top:2px solid var(--ink)}
+.watch h3{font-size:14px;margin:10px 0 6px}
+.watch ul{list-style:none;margin:0;padding:0}
+.watch li{padding:7px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.35}
+.watch li small{display:block;color:var(--mute);font-size:13px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 6px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:8px 0;z-index:2;border-bottom:1px solid var(--line)}
+#q{font:inherit;font-size:16px;padding:7px 12px;min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);flex:1 1 180px;max-width:280px}
+.count{color:var(--mute);font-size:14px;margin-left:auto;white-space:nowrap}
+#active{display:none;align-items:center;gap:8px;font-size:14px;margin:8px 0}
+#active.on{display:flex}
+#active button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;padding:4px 10px;cursor:pointer}
+.row{display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:4px 14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.row.flash{background:color-mix(in srgb,var(--ai) 10%,transparent)}
+.row>i{width:16px;height:16px;border-radius:3px;margin-top:4px}
+.row h3{font-size:16px;font-weight:600;margin:0;line-height:1.35}
+.row h3 small{font-size:13px;font-weight:500;color:var(--mute);margin-left:6px;white-space:nowrap}
+.row p{margin:3px 0 0;font-size:15px}
+.row .catch{color:var(--mute);font-size:14px}
+.row .catch b{color:var(--ink);font-weight:600}
+.row .meta{font-size:13px;color:var(--mute);margin-top:4px}
+.row .meta .po{color:var(--ink);font-weight:600}
+.row .src{display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-size:13px;white-space:nowrap}
+.row a{color:var(--ink);font-weight:500;text-decoration-color:var(--ai);text-underline-offset:3px}
+.row a.lk{color:var(--mute)}
+.empty{padding:24px 0;color:var(--mute)}
+.sug{display:grid;gap:12px;max-width:640px;margin-top:14px}
+.sug label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.sug input,.sug textarea{font:inherit;font-size:16px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.sug button,#sglink{justify-self:start;font:inherit;font-weight:600;padding:10px 18px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);cursor:pointer;min-height:44px;text-decoration:none;display:inline-flex;align-items:center}
+.how{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 40px;margin-top:10px;border-top:2px solid var(--ink)}
+.how h3{font-size:16px;margin:14px 0 4px}.how p{margin:0;font-size:15px;color:var(--mute)}.how b{color:var(--ink);font-weight:600}
+.lg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px 40px;margin-top:10px;border-top:2px solid var(--ink);padding-top:12px}
+.lg .nums{display:flex;gap:22px}.lg .nums div{display:flex;flex-direction:column}.lg .nums b{font:700 40px/1 'Barlow Condensed',sans-serif}.lg .nums span{font-size:13px;color:var(--mute)}
+.lg ul{margin:0;padding-left:18px;font-size:15px}.lg li{margin-bottom:6px}.lg .when{font-weight:600;margin:0 0 6px}.lg .sum{color:var(--mute);margin:10px 0 0;font-size:15px}
+.lg details{grid-column:1/-1;font-size:14px;color:var(--mute)}.lg summary{cursor:pointer;color:var(--ink);font-weight:600}
+@media(max-width:860px){.how,.lg{grid-template-columns:1fr}}
+#sgmsg{font-size:14px;color:var(--mute);margin:10px 0 8px}
+footer{font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+footer p{margin:4px 0;max-width:80ch}
+.sec{border-top:1px solid var(--line)}
+@media(max-width:860px){.top{grid-template-columns:1fr;gap:22px}.watch{grid-template-columns:1fr}}
+@media(max-width:640px){
+.mx{grid-template-columns:repeat(5,minmax(0,1fr))}
+.mx .corner{display:none}
+.mx .ch{font-size:12px;padding:8px 4px;flex-direction:column;align-items:flex-start;gap:4px}
+.mx .ch .long{display:none}
+.mx .rh{grid-column:1/-1;padding:12px 0 6px;border-bottom:0}
+.cellx{padding:4px 4px 12px;border-left:0}
+.cnt{font-size:24px;margin-bottom:6px}
+.b{width:11px;height:11px}.blks{gap:3px}
+.row{grid-template-columns:14px minmax(0,1fr)}
+.row>i{width:14px;height:14px}
+.row .src{grid-column:2;flex-direction:row;align-items:center;gap:14px}
+}
+@media(min-width:641px){.mx .ch .short{display:none}}
+</style>
+</head>
+<body>
+
+
+<header class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1 id="h1">AI vs. doctors: what the studies actually show</h1>
+      <p class="lede" id="lede"></p>
+    </div>
+    <div class="score" id="score"></div>
+  </div>
+  <div class="mx" id="mx" role="table" aria-label="Studies by what was measured and who came out ahead"></div>
+  <div class="key" id="key"></div>
+  <p class="take" id="take"></p>
+  <div class="tools"><button class="chip" id="rct" aria-pressed="false">Randomized trials only</button></div>
+</div></header>
+
+<section class="band sec" id="logsec" hidden><div class="wrap">
+  <h2>What changed</h2>
+  <div id="log"></div>
+</div></section>
+
+<main class="band sec"><div class="wrap">
+  <h2>Every study</h2>
+  <p class="lede">Each one checked against its source. The catch is what the headline left out.</p>
+  <div class="bar">
+    <button class="chip" data-f="Published" aria-pressed="true">Published</button>
+    <button class="chip" data-f="Preprint" aria-pressed="false">Preprints</button>
+    <button class="chip" data-f="all" aria-pressed="false">Everything</button>
+    <input id="q" type="search" placeholder="Search studies" aria-label="Search studies">
+    <select id="topic" class="chip" aria-label="Filter by topic"><option value="">All topics</option></select>
+    <select id="meas" class="chip" aria-label="Filter by what was measured"><option value="">Everything measured</option><option>Patient outcome</option><option>Care process</option><option>Test cases</option></select>
+    <span class="count" id="count"></span>
+  </div>
+  <div id="active"><span id="activeTxt"></span><button id="clr">Clear</button></div>
+  <div id="list"></div>
+</div></main>
+
+<section class="band sec"><div class="wrap">
+  <h2>Trials to watch</h2>
+  <p class="lede">Running now, grouped by when results are expected.</p>
+  <div class="watch" id="watch"></div>
+</div></section>
+
+<section class="band sec"><div class="wrap">
+  <h2>How this board works</h2>
+  <div class="how">
+    <div><h3>What gets in</h3><p>Studies from 2024 on, plus a few landmark earlier ones, that test AI in real clinical work, patient-facing care or head to head against clinicians, and report results. Model-building papers with no comparison, education-only studies and reviews are left out.</p></div>
+    <div><h3>How verdicts work</h3><p><b>AI beat doctors</b> and <b>Doctors beat AI</b> are used only when AI was compared directly with clinicians. <b>AI helped</b> means AI plus a clinician beat the clinician alone, or an AI tool beat usual care. Each verdict follows the paper's own conclusion.</p></div>
+    <div><h3>What was measured</h3><p><b>Test cases</b>: vignettes, benchmarks, simulations. <b>Care process</b>: detection rates, prescribing, time, workload. <b>Real patient outcomes</b>: deaths, disease, symptoms. Most headlines quote the first; the last is what matters.</p></div>
+    <div><h3>How it is checked</h3><p>Every number is matched to the published abstract, the trial registry or, where no paper exists yet, an official press report, and each entry says which. Anything that can't be confirmed is hidden. The board is re-audited weekly, and corrections are listed above. Preprints are shown but not counted.</p></div>
+  </div>
+</div></section>
+
+<section class="band sec"><div class="wrap">
+  <h2>Suggest a study</h2>
+  <p class="lede">Every suggestion is checked against the paper before it goes on the board.</p>
+  <form id="sg" class="sug">
+    <label for="st">Study title or link<input id="st" name="st" required maxlength="500" placeholder="A DOI, PubMed link or journal URL"></label>
+    <label for="sw">Why it matters (optional)<textarea id="sw" name="sw" rows="2" maxlength="500"></textarea></label>
+    <button type="submit">Write my suggestion</button>
+  </form>
+  <p id="sgmsg"></p>
+  <a id="sglink" hidden target="_blank" rel="noopener">Post it on X ↗</a>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <p>Curated by @anthonyhanna_ on X. Covers studies from 2024 on, plus a few landmark earlier ones. Last updated <span id="upd">Dec 9, 2026</span>.</p>
+  <p>Only entries checked against their source appear here, and the board is re-audited weekly. Preprints are listed but not counted in the scoreboard until peer-reviewed. Verdicts are one-line simplifications; read the source before citing. Not medical advice.</p>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const V={ai:'AI beat doctors',both:'AI + clinician beat clinician alone',tool:'AI tool beat usual care',match:'AI matched humans',none:'No benefit',mixed:'Mixed',doc:'Doctors beat AI',harm:'AI made it worse',pending:'Results pending'};
+const COLS=[['ai','AI beat doctors','AI won',['ai']],['help','AI helped','Helped',['both','tool']],['tie','Tie or no gain','Tie',['match','none','mixed']],['doc','Doctors beat AI','Docs won',['doc']],['harm','AI made it worse','Worse',['harm']]];
+const ROWS=[['Test cases','Vignettes, benchmarks, simulations'],['Care process','Detection, prescribing, workload'],['Patient outcome','Deaths, disease, symptoms']];
+const ev=s=>/RCT|[Rr]andomi[sz]ed|crossover/.test(s.design)?'Randomized':/Benchmark|reader|Cross-sectional|Usability|Development|Validation|Diagnostic study/.test(s.design)?'Lab or benchmark':'Observational';
+const slug=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60);
+const MO={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
+const dv=d=>{const y=(String(d).match(/20\d\d/)||['0'])[0],m=String(d).match(/[A-Z][a-z]{2}/);return +y*12+(m&&m[0] in MO?MO[m[0]]:0)};
+const SRC={'Verified vs abstract':'abstract','Verified vs preprint':'preprint','Verified vs press':'press report','Verified vs registry':'trial registry'};
+const RK={Published:0,Preprint:1,Ongoing:2};
+const PAGE=location.origin+'/';
+const rep=s=>'https://x.com/intent/post?text='+encodeURIComponent(('@anthonyhanna_ Possible error on the AI vs doctors board, "'+s.t+'": ').slice(0,200)+'\n\n'+PAGE+'#'+slug(s.t));
+const logView=L=>{if(!Array.isArray(L)||!L.length)return;const e=L[0],li=x=>(x||[]).map(t=>`<li>${esc(t)}</li>`).join('');
+  $('log').innerHTML=`<div class="lg"><div><p class="when">Latest audit: ${esc(e.date)}</p><div class="nums"><div><b>${+e.added||0}</b><span>added</span></div><div><b>${+e.corrected||0}</b><span>corrected</span></div><div><b>${+e.hidden||0}</b><span>hidden pending check</span></div></div><p class="sum">${esc(e.summary)}</p></div><ul>${li(e.items)}</ul>${L.length>1?`<details><summary>Earlier audits (${L.length-1})</summary>${L.slice(1).map(o=>`<p><b>${esc(o.date)}</b>: ${esc(o.summary)}</p><ul>${li(o.items)}</ul>`).join('')}</details>`:''}</div>`;$('logsec').hidden=false};
+fetch('changelog.json').then(r=>r.ok?r.json():null).then(logView).catch(()=>{});
+let S=[],rct=false,f='Published',q='',tp='',ms='',cellF=null;
+const pubs=()=>S.filter(s=>s.status==='Published'&&(!rct||ev(s)==='Randomized'));
+const key=()=>{$('key').innerHTML=[['ai','AI beat doctors'],['both','AI + clinician beat clinician alone'],['tool','AI tool beat usual care'],['match','AI matched humans'],['none','No benefit'],['mixed','Mixed'],['doc','Doctors beat AI'],['harm','AI made it worse']].map(([k,l])=>`<span><i class="v-${k}"></i>${l}</span>`).join('')};
+const drawTop=()=>{
+  const P=pubs(),n=k=>P.filter(s=>s.v===k).length;
+  const aw=P.filter(s=>s.v==='ai'),awT=aw.filter(s=>s.measures==='Test cases').length;
+  const po=P.filter(s=>s.measures==='Patient outcome'),poHelp=po.filter(s=>['both','tool'].includes(s.v)).length,poAI=po.filter(s=>s.v==='ai').length;
+  const claim=aw.length>0&&awT*2>=aw.length&&poHelp>poAI;
+  $('h1').innerHTML=claim?'AI beats doctors on test cases. With real patients, it wins as a <em>teammate</em>.':'AI vs. doctors: what the studies actually show';
+  $('lede').textContent=`${P.length} ${rct?'randomized ':''}studies on AI in medicine, each checked against its source and sorted by what it measured and who came out ahead.`;
+  $('score').innerHTML=`<div class="lbl"><span>Head to head</span><span>${rct?'Randomized only':'All published'}</span></div>
+   <div class="sl"><div><b style="color:var(--ai)">${n('ai')}</b><span>AI</span></div><span class="dash">–</span><div><b style="color:var(--doc)">${n('doc')}</b><span>Doctors</span></div></div>
+   <p><b>${n('both')+n('tool')}</b> more studies found AI helped as a tool or teammate. <b>${n('harm')}</b> found it made things worse.</p>`;
+  let h='<div class="corner"></div>'+COLS.map(([k,l,sh,vs])=>`<div class="ch" role="columnheader"><i class="b v-${vs[0]}" style="cursor:default"></i><span class="long">${l}</span><span class="short">${sh}</span></div>`).join('');
+  ROWS.forEach(([m,d])=>{
+    h+=`<div class="rh" role="rowheader"><b>${m==='Patient outcome'?'Real patient outcomes':m}</b><small>${d}</small></div>`;
+    COLS.forEach(([k,l,sh,vs])=>{
+      const g=P.filter(s=>s.measures===m&&vs.includes(s.v));
+      const hot=(m==='Test cases'&&k==='ai')||(m==='Patient outcome'&&k==='help');
+      h+=`<div class="cellx${hot&&g.length?' hot':''}" role="cell"><button class="cnt" data-m="${m}" data-c="${k}" ${g.length?'':'disabled'} aria-label="${g.length} studies: ${esc(m)}, ${esc(l)}">${g.length||'–'}</button><div class="blks">${g.map(s=>`<button class="b v-${s.v}" data-id="${slug(s.t)}" title="${esc(s.t)}" aria-label="${esc(s.t)}"></button>`).join('')}</div></div>`;
+    });
+  });
+  $('mx').innerHTML=h;
+  $('take').innerHTML=`Of the ${aw.length} studies where AI beat doctors head to head, <b>${awT} used test cases</b>, not real patients. Of the ${po.length} that measured real patient outcomes, ${poAI} had AI winning alone and ${poHelp} found AI helped as a tool or alongside clinicians.`;
+};
+const render=()=>{
+  const cf=cellF&&COLS.find(c=>c[0]===cellF.c);
+  const rows=S.filter(s=>(f==='all'||s.status===f||cellF)&&(!tp||s.topic===tp)&&(!ms||s.measures===ms)&&(!rct||ev(s)==='Randomized')&&(!cellF||(s.status==='Published'&&s.measures===cellF.m&&cf[3].includes(s.v)))&&(!q||[s.t,s.topic,s.journal,s.finding,s.fine,s.design].join(' ').toLowerCase().includes(q)))
+    .sort((a,b)=>((RK[a.status]??3)-(RK[b.status]??3))||dv(b.date)-dv(a.date));
+  $('count').textContent=rows.length+(rows.length===1?' study':' studies');
+  $('active').classList.toggle('on',!!cellF);
+  if(cellF)$('activeTxt').textContent=`Showing: ${cellF.m==='Patient outcome'?'Real patient outcomes':cellF.m} × ${cf[1]}`;
+  $('list').innerHTML=rows.length?rows.map(s=>`<article class="row" id="${slug(s.t)}">
+    <i class="v-${s.v}" title="${esc(V[s.v]||'')}"></i>
+    <div><h3>${esc(s.t)}<small>${s.status==='Preprint'?'<b style="color:var(--doc)">Preprint, not yet peer-reviewed</b> · ':''}${esc(V[s.v]||'')}</small></h3><p>${esc(s.finding)}</p>${s.fine?`<p class="catch"><b>Catch:</b> ${esc(s.fine)}</p>`:''}
+    <div class="meta">${esc(s.journal)} · ${esc(s.date)} · ${esc(s.design)}${s.n?' · n = '+esc(s.n):''} · <span class="${s.measures==='Patient outcome'?'po':''}">${esc(s.measures==='Patient outcome'?'Real patient outcomes':s.measures)}</span></div></div>
+    <div class="src">${/^https:\/\//.test(s.link)?`<a href="${esc(s.link)}" target="_blank" rel="noopener">Source ↗</a>`:''}<a class="lk" href="#${slug(s.t)}">Link</a><a class="lk" href="${rep(s)}" target="_blank" rel="noopener">Report an error</a><span style="color:var(--mute)">Checked vs ${SRC[s.audit]||'source'}</span></div>
+  </article>`).join(''):'<p class="empty">No studies match. Try another word or clear a filter.</p>';
+};
+const flash=id=>{const r=id&&document.getElementById(id);if(r&&r.classList.contains('row')){r.scrollIntoView({block:'center',behavior:'smooth'});r.classList.add('flash');setTimeout(()=>r.classList.remove('flash'),1800)}};
+const resetFilters=()=>{f='all';q='';tp='';ms='';cellF=null;$('q').value='';$('topic').value='';$('meas').value='';setF()};
+const setF=()=>document.querySelectorAll('button.chip[data-f]').forEach(c=>c.setAttribute('aria-pressed',c.dataset.f===f));
+const watch=()=>{
+  const g={'2027':[],'2028':[],'2029 or later, or not set':[]};
+  S.filter(s=>s.status==='Ongoing'||s.status==='Not started').forEach(s=>{const y=/2028/.test(s.date)?'2028':/2027/.test(s.date)?'2027':'2029 or later, or not set';g[y].push(s)});
+  $('watch').innerHTML=Object.entries(g).map(([y,l])=>`<div><h3>${y}</h3><ul>${l.map(s=>`<li>${esc(s.t.split(':')[0])}<small>${esc(s.topic)} · ${esc(s.date)}${s.n?' · n = '+esc(s.n):''}</small></li>`).join('')||'<li><small>None yet</small></li>'}</ul></div>`).join('');
+};
+const boot=d=>{
+  S=d.filter(o=>/^Verified/.test(o.audit||'')).map(o=>({...o,n:o.n==null?'':String(o.n)}));
+  [...new Set(S.map(s=>s.topic))].sort().forEach(t=>{const o=document.createElement('option');o.value=t;o.textContent=t;$('topic').appendChild(o)});
+  key();drawTop();watch();render();flash(decodeURIComponent(location.hash.slice(1)));
+};
+$('mx').onclick=e=>{
+  const b=e.target.closest('.b');if(b){resetFilters();render();flash(b.dataset.id);return}
+  const c=e.target.closest('.cnt');if(c&&!c.disabled){resetFilters();cellF={m:c.dataset.m,c:c.dataset.c};render();$('active').scrollIntoView({behavior:'smooth',block:'start'})}
+};
+$('clr').onclick=()=>{cellF=null;f='Published';setF();render()};
+document.querySelectorAll('button.chip[data-f]').forEach(b=>b.onclick=()=>{f=b.dataset.f;cellF=null;setF();render()});
+$('q').oninput=e=>{q=e.target.value.trim().toLowerCase();render()};
+$('topic').onchange=e=>{tp=e.target.value;render()};
+$('meas').onchange=e=>{ms=e.target.value;render()};
+$('rct').onclick=()=>{rct=!rct;$('rct').setAttribute('aria-pressed',rct);drawTop();render()};
+window.addEventListener('hashchange',()=>{resetFilters();render();flash(decodeURIComponent(location.hash.slice(1)))});
+$('sg').onsubmit=e=>{e.preventDefault();const t=$('st').value.trim();if(!t)return;const w=$('sw').value.trim();
+  const text=('@anthonyhanna_ Study for the AI vs doctors board: '+t+(w?' ('+w+')':'')).slice(0,280);
+  $('sglink').href='https://x.com/intent/post?text='+encodeURIComponent(text);$('sglink').hidden=false;$('sgmsg').textContent='Your post is ready. Open it on X to send it.'};
+fetch('studies.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(boot).catch(()=>{$('list').textContent='Could not load the study list. Refresh to try again.'});
+}
+</script>
+
+</body>
+</html>
