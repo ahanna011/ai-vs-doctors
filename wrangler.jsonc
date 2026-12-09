@@ -1,0 +1,8 @@
+{
+  // Static site: serves everything in ./public
+  "name": "ai-vs-doctors",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public"
+  }
+}
