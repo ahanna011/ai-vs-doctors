@@ -1,14 +1,40 @@
 [
-{"date":"Dec 9, 2026","summary":"Board launched with 84 source-checked entries (74 published studies, 10 trials still running). First full audit against PubMed abstracts before launch.","added":84,"corrected":7,"hidden":5,
-"items":[
-"Corrected: Qazi et al. automation-bias trial. Physicians shown wrong AI suggestions fell from 84.9% to 73.3% accuracy; an earlier draft had the wrong figures and verdict.",
-"Corrected: MASAI mammography. Interval cancers were 12% lower but only non-inferior, not significantly fewer; now leads with sensitivity 73.8% to 80.5%.",
-"Corrected: Taiwan AI-ECG alert trial. 90-day mortality 3.6% vs 4.3% overall; the 31% figure applied only to high-risk patients.",
-"Corrected: AMIE (Nature). 159 scenarios, 30 of 32 quality measures; added the real accuracy numbers to the differential-diagnosis paper.",
-"Corrected: Therabot. Replaced a press figure with what the abstract reports.",
-"Corrected: Endoscopist deskilling. Confirmed 28.4% to 22.4% on PubMed; fixed date and link.",
-"Corrected: Kenya AI Consult trial. Removed an unconfirmed organization label.",
-"Removed: liver ablation study (image software, arguably not AI) and three entries whose results had not been pulled.",
-"Hidden pending check: MAI-DxO preprint, Reddit chatbot-vs-physician study, three trial registry entries."
-]}
+ {
+  "date": "Dec 10, 2026",
+  "summary": "Backfill: screened 991 PubMed records from 2024 on; added 157 studies, 134 of them randomized.",
+  "added": 157,
+  "corrected": 0,
+  "hidden": 0,
+  "items": [
+   "Added: 38 studies measuring real patient outcomes",
+   "Added: 97 studies of care processes (detection, prescribing, time, documentation) and 22 on test cases",
+   "Added: 1 preprint, shown but not counted",
+   "New AI wins: SAVE-O2: autonomous oxygen titration vs clinicians",
+   "New AI wins: Conversational AI agent vs group therapy for distressed students",
+   "New AI wins: AI vs endoscopists on Barrett's esophagus videos",
+   "New AI wins: Deep learning vs clinicians for brain aneurysms on CT angiography",
+   "New AI wins: PI-CAI: AI vs 62 radiologists on prostate MRI",
+   "New AI wins: UK replication: physicians with an LLM vs the LLM alone",
+   "New Doctors win: Human vs ChatGPT-4o trauma documentation",
+   "New Doctors win: ChatGPT-4 and Claude vs urology tumor boards"
+  ]
+ },
+ {
+  "date": "Dec 9, 2026",
+  "summary": "Board launched with 84 source-checked entries (74 published studies, 10 trials still running). First full audit against PubMed abstracts before launch.",
+  "added": 84,
+  "corrected": 7,
+  "hidden": 5,
+  "items": [
+   "Corrected: Qazi et al. automation-bias trial. Physicians shown wrong AI suggestions fell from 84.9% to 73.3% accuracy; an earlier draft had the wrong figures and verdict.",
+   "Corrected: MASAI mammography. Interval cancers were 12% lower but only non-inferior, not significantly fewer; now leads with sensitivity 73.8% to 80.5%.",
+   "Corrected: Taiwan AI-ECG alert trial. 90-day mortality 3.6% vs 4.3% overall; the 31% figure applied only to high-risk patients.",
+   "Corrected: AMIE (Nature). 159 scenarios, 30 of 32 quality measures; added the real accuracy numbers to the differential-diagnosis paper.",
+   "Corrected: Therabot. Replaced a press figure with what the abstract reports.",
+   "Corrected: Endoscopist deskilling. Confirmed 28.4% to 22.4% on PubMed; fixed date and link.",
+   "Corrected: Kenya AI Consult trial. Removed an unconfirmed organization label.",
+   "Removed: liver ablation study (image software, arguably not AI) and three entries whose results had not been pulled.",
+   "Hidden pending check: MAI-DxO preprint, Reddit chatbot-vs-physician study, three trial registry entries."
+  ]
+ }
 ]
