@@ -1,5 +1,26 @@
 [
  {
+  "date": "Dec 13, 2026",
+  "summary": "Weekly audit: re-checked 21 rows against PubMed and arXiv abstracts, corrected 5, relabeled 1 as a preprint, and added 13 studies indexed in the past 8 days.",
+  "added": 13,
+  "corrected": 5,
+  "hidden": 0,
+  "items": [
+   "Corrected: MASAI mammography (Lancet). Removed a 44% workload figure not in this paper's abstract; link now goes to the paper.",
+   "Corrected: 21-LLM clinical reasoning study (JAMA Netw Open). Design is cross-sectional; failure rates topped 0.80 on differential diagnosis vs under 0.40 on final diagnosis.",
+   "Corrected: UCLA ambient scribe trial (NEJM AI). Added the primary result: Nabla cut time-in-note 9.5% vs control; DAX did not.",
+   "Corrected: AI-INFOCARE (NEJM AI). Results added and now shown: interaction quality 4.42 vs 4.25, median visit 25 vs 33 minutes.",
+   "Corrected: AURA autoimmune model (NEJM AI). Results added and now shown: HR 1.9, median 43 vs 138 days to diagnosis.",
+   "Corrected: MAI-DxO is an arXiv preprint, not peer-reviewed; 85.5% vs 20% confirmed in its abstract and now shown.",
+   "Added: RaDaR rare-disease LLM (Nat Med). Physicians' diagnostic accuracy rose 21.4 points vs internet search alone.",
+   "Added: CESCAIL colon capsule AI (Lancet Digit Health). Accuracy 0.96 vs 0.91; reading time 13.1 vs 47.9 minutes.",
+   "Added: GPT-5 vs triage nurses (Int Emerg Nurs). Nurses were more accurate, 90.4% vs 76.6%.",
+   "Added: AI vs manual fetal weight at term (Ginekol Pol). Manual was closer: mean error -115 g vs -208 g.",
+   "Added: PCAVISION AI ultrasound vs MRI (Lancet Digit Health). 24.4% vs 26.4% detection; non-inferiority not shown.",
+   "Added: 8 more, including two AI scribe rollouts, Epic draft replies (16.7% opened) and a null AI physiotherapy trial (P=.11)."
+  ]
+ },
+ {
   "date": "Dec 10, 2026",
   "summary": "Backfill: screened 991 PubMed records from 2024 on; added 157 studies, 134 of them randomized.",
   "added": 157,
