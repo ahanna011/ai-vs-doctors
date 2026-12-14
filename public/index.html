@@ -107,6 +107,7 @@ h2{font:700 30px/1.05 'Barlow Condensed',Geist,sans-serif;margin:0 0 6px}
 .lg ul{margin:0;padding-left:18px;font-size:15px}.lg li{margin-bottom:6px}.lg .when{font-weight:600;margin:0 0 6px}.lg .sum{color:var(--mute);margin:10px 0 0;font-size:15px}
 .lg details{grid-column:1/-1;font-size:14px;color:var(--mute)}.lg summary{cursor:pointer;color:var(--ink);font-weight:600}
 @media(max-width:860px){.how,.lg{grid-template-columns:1fr}}
+.more{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;padding:20px 0 4px}.more span{color:var(--mute);font-size:14px;width:100%;text-align:center}
 #sgmsg{font-size:14px;color:var(--mute);margin:10px 0 8px}
 footer{font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
 footer p{margin:4px 0;max-width:80ch}
@@ -145,11 +146,6 @@ footer p{margin:4px 0;max-width:80ch}
   <div class="tools"><button class="chip" id="rct" aria-pressed="false">Randomized trials only</button></div>
 </div></header>
 
-<section class="band sec" id="logsec" hidden><div class="wrap">
-  <h2>What changed</h2>
-  <div id="log"></div>
-</div></section>
-
 <main class="band sec"><div class="wrap">
   <h2>Every study</h2>
   <p class="lede">Each one checked against its source. The catch is what the headline left out.</p>
@@ -164,7 +160,13 @@ footer p{margin:4px 0;max-width:80ch}
   </div>
   <div id="active"><span id="activeTxt"></span><button id="clr">Clear</button></div>
   <div id="list"></div>
+  <div id="more" class="more"></div>
 </div></main>
+
+<section class="band sec" id="logsec" hidden><div class="wrap">
+  <h2>What changed</h2>
+  <div id="log"></div>
+</div></section>
 
 <section class="band sec"><div class="wrap">
   <h2>Trials to watch</h2>
@@ -217,6 +219,7 @@ const rep=s=>'https://x.com/intent/post?text='+encodeURIComponent(('@anthonyhann
 const logView=L=>{if(!Array.isArray(L)||!L.length)return;const e=L[0],li=x=>(x||[]).map(t=>`<li>${esc(t)}</li>`).join('');
   $('log').innerHTML=`<div class="lg"><div><p class="when">Latest audit: ${esc(e.date)}</p><div class="nums"><div><b>${+e.added||0}</b><span>added</span></div><div><b>${+e.corrected||0}</b><span>corrected</span></div><div><b>${+e.hidden||0}</b><span>hidden pending check</span></div></div><p class="sum">${esc(e.summary)}</p></div><ul>${li(e.items)}</ul>${L.length>1?`<details><summary>Earlier audits (${L.length-1})</summary>${L.slice(1).map(o=>`<p><b>${esc(o.date)}</b>: ${esc(o.summary)}</p><ul>${li(o.items)}</ul>`).join('')}</details>`:''}</div>`;$('logsec').hidden=false};
 fetch('changelog.json').then(r=>r.ok?r.json():null).then(logView).catch(()=>{});
+const STEP=15;let lim=STEP,lastSig='';
 let S=[],rct=false,f='Published',q='',tp='',ms='',cellF=null;
 const pubs=()=>S.filter(s=>s.status==='Published'&&(!rct||ev(s)==='Randomized'));
 const key=()=>{$('key').innerHTML=[['ai','AI beat doctors'],['both','AI + clinician beat clinician alone'],['tool','AI tool beat usual care'],['match','AI matched humans'],['none','No benefit'],['mixed','Mixed'],['doc','Doctors beat AI'],['harm','AI made it worse']].map(([k,l])=>`<span><i class="v-${k}"></i>${l}</span>`).join('')};
@@ -243,20 +246,23 @@ const drawTop=()=>{
   $('take').innerHTML=`Of the ${aw.length} studies where AI beat doctors head to head, <b>${awT} used test cases</b>, not real patients. Of the ${po.length} that measured real patient outcomes, ${poAI} had AI winning alone and ${poHelp} found AI helped as a tool or alongside clinicians.`;
 };
 const render=()=>{
+  const sig=[f,q,tp,ms,rct,cellF?cellF.m+cellF.c:''].join('|');if(sig!==lastSig){lim=STEP;lastSig=sig}
   const cf=cellF&&COLS.find(c=>c[0]===cellF.c);
   const rows=S.filter(s=>(f==='all'||s.status===f||cellF)&&(!tp||s.topic===tp)&&(!ms||s.measures===ms)&&(!rct||ev(s)==='Randomized')&&(!cellF||(s.status==='Published'&&s.measures===cellF.m&&cf[3].includes(s.v)))&&(!q||[s.t,s.topic,s.journal,s.finding,s.fine,s.design].join(' ').toLowerCase().includes(q)))
     .sort((a,b)=>((RK[a.status]??3)-(RK[b.status]??3))||dv(b.date)-dv(a.date));
   $('count').textContent=rows.length+(rows.length===1?' study':' studies');
   $('active').classList.toggle('on',!!cellF);
   if(cellF)$('activeTxt').textContent=`Showing: ${cellF.m==='Patient outcome'?'Real patient outcomes':cellF.m} × ${cf[1]}`;
-  $('list').innerHTML=rows.length?rows.map(s=>`<article class="row" id="${slug(s.t)}">
+  $('list').innerHTML=rows.length?rows.slice(0,lim).map(s=>`<article class="row" id="${slug(s.t)}">
     <i class="v-${s.v}" title="${esc(V[s.v]||'')}"></i>
     <div><h3>${esc(s.t)}<small>${s.status==='Preprint'?'<b style="color:var(--doc)">Preprint, not yet peer-reviewed</b> · ':''}${esc(V[s.v]||'')}</small></h3><p>${esc(s.finding)}</p>${s.fine?`<p class="catch"><b>Catch:</b> ${esc(s.fine)}</p>`:''}
     <div class="meta">${esc(s.journal)} · ${esc(s.date)} · ${esc(s.design)}${s.n?' · n = '+esc(s.n):''} · <span class="${s.measures==='Patient outcome'?'po':''}">${esc(s.measures==='Patient outcome'?'Real patient outcomes':s.measures)}</span></div></div>
     <div class="src">${/^https:\/\//.test(s.link)?`<a href="${esc(s.link)}" target="_blank" rel="noopener">Source ↗</a>`:''}<a class="lk" href="#${slug(s.t)}">Link</a><a class="lk" href="${rep(s)}" target="_blank" rel="noopener">Report an error</a><span style="color:var(--mute)">Checked vs ${SRC[s.audit]||'source'}</span></div>
   </article>`).join(''):'<p class="empty">No studies match. Try another word or clear a filter.</p>';
+  const left=rows.length-Math.min(lim,rows.length);
+  $('more').innerHTML=left>0?`<span>Showing ${Math.min(lim,rows.length)} of ${rows.length}</span><button class="chip" data-more="step">Show ${Math.min(STEP,left)} more</button><button class="chip" data-more="all">Show all</button>`:'';
 };
-const flash=id=>{const r=id&&document.getElementById(id);if(r&&r.classList.contains('row')){r.scrollIntoView({block:'center',behavior:'smooth'});r.classList.add('flash');setTimeout(()=>r.classList.remove('flash'),1800)}};
+const flash=id=>{let r=id&&document.getElementById(id);if(id&&!r&&S.some(s=>slug(s.t)===id)){lim=1e9;render();r=document.getElementById(id)}if(r&&r.classList.contains('row')){r.scrollIntoView({block:'center',behavior:'smooth'});r.classList.add('flash');setTimeout(()=>r.classList.remove('flash'),1800)}};
 const resetFilters=()=>{f='all';q='';tp='';ms='';cellF=null;$('q').value='';$('topic').value='';$('meas').value='';setF()};
 const setF=()=>document.querySelectorAll('button.chip[data-f]').forEach(c=>c.setAttribute('aria-pressed',c.dataset.f===f));
 const watch=()=>{
@@ -273,6 +279,7 @@ $('mx').onclick=e=>{
   const b=e.target.closest('.b');if(b){resetFilters();render();flash(b.dataset.id);return}
   const c=e.target.closest('.cnt');if(c&&!c.disabled){resetFilters();cellF={m:c.dataset.m,c:c.dataset.c};render();$('active').scrollIntoView({behavior:'smooth',block:'start'})}
 };
+$('more').onclick=e=>{const b=e.target.closest('button[data-more]');if(!b)return;lim=b.dataset.more==='all'?1e9:lim+STEP;render()};
 $('clr').onclick=()=>{cellF=null;f='Published';setF();render()};
 document.querySelectorAll('button.chip[data-f]').forEach(b=>b.onclick=()=>{f=b.dataset.f;cellF=null;setF();render()});
 $('q').oninput=e=>{q=e.target.value.trim().toLowerCase();render()};
