@@ -177,7 +177,7 @@ footer p{margin:4px 0;max-width:80ch}
 <section class="band sec"><div class="wrap">
   <h2>How this board works</h2>
   <div class="how">
-    <div><h3>What gets in</h3><p>Studies from 2024 on, plus a few landmark earlier ones, that test AI in real clinical work, patient-facing care or head to head against clinicians, and report results. Model-building papers with no comparison, education-only studies and reviews are left out.</p></div>
+    <div><h3>What gets in</h3><p>Every study we can find, from any year, that tests AI in real clinical work, patient-facing care or head to head against clinicians, and reports results. Model-building papers with no comparison to clinicians or usual care are left out.</p></div>
     <div><h3>How verdicts work</h3><p><b>AI beat doctors</b> and <b>Doctors beat AI</b> are used only when AI was compared directly with clinicians. <b>AI helped</b> means AI plus a clinician beat the clinician alone, or an AI tool beat usual care. Each verdict follows the paper's own conclusion.</p></div>
     <div><h3>What was measured</h3><p><b>Test cases</b>: vignettes, benchmarks, simulations. <b>Care process</b>: detection rates, prescribing, time, workload. <b>Real patient outcomes</b>: deaths, disease, symptoms. Most headlines quote the first; the last is what matters.</p></div>
     <div><h3>How it is checked</h3><p>Every number is matched to the published abstract, the trial registry or, where no paper exists yet, an official press report, and each entry says which. Anything that can't be confirmed is hidden. The board is re-audited weekly, and corrections are listed above. Preprints are shown but not counted.</p></div>
@@ -197,7 +197,7 @@ footer p{margin:4px 0;max-width:80ch}
 </div></section>
 
 <footer class="band"><div class="wrap">
-  <p>Curated by @anthonyhanna_ on X. Covers studies from 2024 on, plus a few landmark earlier ones. Last updated <span id="upd">Dec 9, 2026</span>.</p>
+  <p>Curated by @anthonyhanna_ on X. Covers head-to-head studies of AI in medicine from every year. Last updated <span id="upd">Dec 15, 2026</span>.</p>
   <p>Only entries checked against their source appear here, and the board is re-audited weekly. Preprints are listed but not counted in the scoreboard until peer-reviewed. Verdicts are one-line simplifications; read the source before citing. Not medical advice.</p>
 </div></footer>
 
@@ -216,7 +216,7 @@ const SRC={'Verified vs abstract':'abstract','Verified vs preprint':'preprint','
 const RK={Published:0,Preprint:1,Ongoing:2};
 const PAGE=location.origin+'/';
 const rep=s=>'https://x.com/intent/post?text='+encodeURIComponent(('@anthonyhanna_ Possible error on the AI vs doctors board, "'+s.t+'": ').slice(0,200)+'\n\n'+PAGE+'#'+slug(s.t));
-const logView=L=>{if(!Array.isArray(L)||!L.length)return;const e=L[0],li=x=>(x||[]).map(t=>`<li>${esc(t)}</li>`).join('');
+const logView=L=>{if(!Array.isArray(L)||!L.length)return;if(L[0]&&L[0].date)$('upd').textContent=L[0].date;const e=L[0],li=x=>(x||[]).map(t=>`<li>${esc(t)}</li>`).join('');
   $('log').innerHTML=`<div class="lg"><div><p class="when">Latest audit: ${esc(e.date)}</p><div class="nums"><div><b>${+e.added||0}</b><span>added</span></div><div><b>${+e.corrected||0}</b><span>corrected</span></div><div><b>${+e.hidden||0}</b><span>hidden pending check</span></div></div><p class="sum">${esc(e.summary)}</p></div><ul>${li(e.items)}</ul>${L.length>1?`<details><summary>Earlier audits (${L.length-1})</summary>${L.slice(1).map(o=>`<p><b>${esc(o.date)}</b>: ${esc(o.summary)}</p><ul>${li(o.items)}</ul>`).join('')}</details>`:''}</div>`;$('logsec').hidden=false};
 fetch('changelog.json').then(r=>r.ok?r.json():null).then(logView).catch(()=>{});
 const STEP=15;let lim=STEP,lastSig='';
