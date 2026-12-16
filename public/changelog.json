@@ -1,5 +1,22 @@
 [
  {
+  "date": "Dec 15, 2026",
+  "summary": "Full re-audit of every entry against its paper or registry, plus two backfills: corrected 133 entries and added 161 studies, from landmark 2018 deep-learning papers to Dec 2026 trials of current models.",
+  "added": 161,
+  "corrected": 133,
+  "hidden": 0,
+  "items": [
+   "Corrected: MAI-DxO (Microsoft). Now the peer-reviewed Science version: 83.2% vs 36.1% for generalist physicians on NEJM cases, 80.3% vs 46.8% on ER cases. The preprint's 85.5% vs 20% is retired.",
+   "Corrected: Brodeur et al. (Science). Removed an unsupported ~80% figure; ER triage numbers now 67.1% vs 55.3% and 50.0% across 76 patients, with o1 (not o1-preview).",
+   "Corrected: Dermatologists vs AI (JAMA Dermatology). Now from the paper: experts 74.2% vs the best AI 72.2%, but the AI beat readers with under 3 years; verdict changed to Mixed.",
+   "Corrected: study designs on about 20 entries (randomized trials labeled as non-randomized and the reverse), wrong locations on 2, and sample sizes added or corrected on 86.",
+   "Corrected: 7 verdicts to match what each paper showed, including significance.",
+   "Added: 79 head-to-head studies from 2023 to 2026, including PANORAMA pancreatic CT (AI AUROC 0.92 vs 0.88 for 68 radiologists) and Retina4IRD (top-5 diagnosis 88.5% with AI vs 67.3%).",
+   "Added: 79 more head-to-head studies from 2018 to Dec 2026, each checked twice against its PubMed abstract, including McKinney 2020 (Google mammography), CheXNeXt and new 2026 trials of GPT-5.5, Gemini 3.5 and Claude Opus 4.5.",
+   "Added: 3 entries previously hidden, now confirmed against their trial registries or published results."
+  ]
+ },
+ {
   "date": "Dec 13, 2026",
   "summary": "Weekly audit: re-checked 21 rows against PubMed and arXiv abstracts, corrected 5, relabeled 1 as a preprint, and added 13 studies indexed in the past 8 days.",
   "added": 13,
