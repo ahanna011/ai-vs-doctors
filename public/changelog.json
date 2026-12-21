@@ -1,5 +1,24 @@
 [
  {
+  "date": "Dec 20, 2026",
+  "summary": "Weekly audit re-checked 25 entries against their abstracts, preprints or press sources and found no numbers, verdicts or links to correct; 10 new studies were added.",
+  "added": 10,
+  "corrected": 0,
+  "hidden": 0,
+  "items": [
+   "Added: GPT-4o access for physicians in Indonesia, Kenya and the Netherlands (NPJ Digit Med RCT, 249 physicians): performance up 18, 10.7 and 7.2 percentage points.",
+   "Added: MedGemma 4B vs neurologists on 50 real NHS Advice and Guidance queries (BMJ Digit Health AI): correct outcome 82% vs 84%, no significant difference.",
+   "Added: BHD-RAG LLM on cystic lung disease CT (EClinicalMedicine): AI-final workflow raised general pulmonologists from 70.2% to 79.1% but lowered experts from 87.1% to 81.8%.",
+   "Added: RadQC-LLM for liver MRI report checks (J Med Internet Res): AI-assisted review improved 6 radiologists' quality-control performance (adjusted OR 1.201).",
+   "Added: AI-assisted preoperative anesthesia evaluation (BMC Anesthesiol RCT, 600 patients): ASA concordance 93.3% vs 91.7%; assessment time 2.0 vs 6.0 min.",
+   "Added: AI-enhanced accelerated cardiac MRI after STEMI (Radiol Cardiothorac Imaging, 313 patients): 45% shorter scans with no evidence of a difference in image quality.",
+   "Added: GPT-4o dementia-care chatbot for adult children abroad (JMIR Aging RCT, 56 participants): caregiving preparedness up 0.46 points; no effect on filial anxiety.",
+   "Added: Ambient AI scribe and patient experience at 3 US health systems (JMIR Med Inform, 256 providers): likelihood to recommend changed by +0.34 percentage points.",
+   "Added: Tone of AI-drafted vs care-team replies to patient messages (NPJ Digit Med, 12,202 message triads): tone differed by patient demographics for both.",
+   "Added: AI scribe for nurses in telephone and chat primary care (medRxiv preprint, 29 nurses): +0.77 contacts per working day."
+  ]
+ },
+ {
   "date": "Dec 15, 2026",
   "summary": "Full re-audit of every entry against its paper or registry, plus two backfills: corrected 133 entries and added 161 studies, from landmark 2018 deep-learning papers to Dec 2026 trials of current models.",
   "added": 161,
