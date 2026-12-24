@@ -20,6 +20,9 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='8' height='16' fill='%23ff4f00'/%3E%3Crect x='8' width='8' height='16' fill='%231d4ed8'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#0e1013" media="(prefers-color-scheme:dark)">
+<link rel="preload" href="studies.json" as="fetch" crossorigin>
+<script>document.documentElement.classList.add('loading')</script>
 <style>
 /* VOICE work, shared publicly on X: a sports-desk results graphic
    IDEA a match scoreboard: AI (orange) vs Doctors (blue), with the league table underneath
@@ -28,6 +31,11 @@
    TYPE Barlow Condensed for headline and scores, Geist for text
    LAYOUT laptop: headline left, scoreline right, grid full width; phone: headline, scoreline, grid with short column names */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1013);--soft:light-dark(#f3f4f6,#171a1f);--ink:light-dark(#0e1013,#f1f2f4);--mute:light-dark(#5a606a,#9aa1ab);--line:light-dark(#e1e3e7,#2a2e35);--ai:#ff4f00;--doc:light-dark(#1d4ed8,#6b8dff);--grey:light-dark(#b3b8c0,#555b64);--harm:light-dark(#0e1013,#f1f2f4)}
+/* Older browsers without light-dark() */
+@supports not (color:light-dark(#fff,#000)){
+:root{--bg:#ffffff;--soft:#f3f4f6;--ink:#0e1013;--mute:#5a606a;--line:#e1e3e7;--doc:#1d4ed8;--grey:#b3b8c0;--harm:#0e1013}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1013;--soft:#171a1f;--ink:#f1f2f4;--mute:#9aa1ab;--line:#2a2e35;--doc:#6b8dff;--grey:#555b64;--harm:#f1f2f4}}
+}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
@@ -127,6 +135,12 @@ footer p{margin:4px 0;max-width:80ch}
 .row .src{grid-column:2;flex-direction:row;align-items:center;gap:14px}
 }
 @media(min-width:641px){.mx .ch .short{display:none}}
+/* Until studies.json arrives, show only the headline and an empty scoreboard, so nothing jumps when the data lands */
+.wait{display:none;color:var(--mute);margin:0}
+.loading .wait{display:block}
+.loading header{min-height:100vh}
+.loading #lede,.loading .sl,.loading .score p{visibility:hidden}
+.loading main,.loading section,.loading footer,.loading .mx,.loading .key,.loading .take,.loading .tools{display:none}
 </style>
 </head>
 <body>
@@ -135,11 +149,14 @@ footer p{margin:4px 0;max-width:80ch}
 <header class="band"><div class="wrap">
   <div class="top">
     <div>
-      <h1 id="h1">AI vs. doctors: what the studies actually show</h1>
-      <p class="lede" id="lede"></p>
+      <h1 id="h1">AI beats doctors on test cases. With real patients, it wins as a <em>teammate</em>.</h1>
+      <p class="lede" id="lede">000 studies on AI in medicine, each checked against its source and sorted by what it measured and who came out ahead.</p>
     </div>
-    <div class="score" id="score"></div>
+    <div class="score" id="score"><div class="lbl"><span>Head to head</span><span>All published</span></div>
+     <div class="sl"><div><b>00</b><span>AI</span></div><span class="dash">–</span><div><b>00</b><span>Doctors</span></div></div>
+     <p><b>000</b> more studies found AI helped as a tool or teammate. <b>0</b> found it made things worse.</p></div>
   </div>
+  <p class="wait" role="status">Loading the studies…</p>
   <div class="mx" id="mx" role="table" aria-label="Studies by what was measured and who came out ahead"></div>
   <div class="key" id="key"></div>
   <p class="take" id="take"></p>
@@ -273,7 +290,7 @@ const watch=()=>{
 const boot=d=>{
   S=d.filter(o=>/^Verified/.test(o.audit||'')).map(o=>({...o,n:o.n==null?'':String(o.n)}));
   [...new Set(S.map(s=>s.topic))].sort().forEach(t=>{const o=document.createElement('option');o.value=t;o.textContent=t;$('topic').appendChild(o)});
-  key();drawTop();watch();render();flash(decodeURIComponent(location.hash.slice(1)));
+  key();drawTop();watch();render();document.documentElement.classList.remove('loading');flash(decodeURIComponent(location.hash.slice(1)));
 };
 $('mx').onclick=e=>{
   const b=e.target.closest('.b');if(b){resetFilters();render();flash(b.dataset.id);return}
@@ -290,7 +307,7 @@ window.addEventListener('hashchange',()=>{resetFilters();render();flash(decodeUR
 $('sg').onsubmit=e=>{e.preventDefault();const t=$('st').value.trim();if(!t)return;const w=$('sw').value.trim();
   const text=('@anthonyhanna_ Study for the AI vs doctors board: '+t+(w?' ('+w+')':'')).slice(0,280);
   $('sglink').href='https://x.com/intent/post?text='+encodeURIComponent(text);$('sglink').hidden=false;$('sgmsg').textContent='Your post is ready. Open it on X to send it.'};
-fetch('studies.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(boot).catch(()=>{$('list').textContent='Could not load the study list. Refresh to try again.'});
+fetch('studies.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(boot).catch(()=>{document.documentElement.classList.remove('loading');$('lede').textContent='';$('score').hidden=true;$('list').textContent='Could not load the study list. Refresh to try again.'});
 }
 </script>
 
